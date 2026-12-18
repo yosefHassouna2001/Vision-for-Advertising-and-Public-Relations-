@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رؤية | للدعاية والإعلان</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/tajawal@5.0.0/index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'tajawal': ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#0f172a',
+                        accent: '#f59e0b',
+                        accent2: '#3b82f6',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { font-family: 'Tajawal', sans-serif; }
+        
+        html { scroll-behavior: smooth; }
+
+        /* Hero Background */
+        .hero-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 30%, #0f172a 60%, #1a1a2e 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(245,158,11,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(59,130,246,0.12) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 10s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-40px) scale(1.05); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(-40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(245,158,11,0.3); }
+            50% { box-shadow: 0 0 40px rgba(245,158,11,0.6); }
+        }
+
+        @keyframes typewriter {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink {
+            50% { border-color: transparent; }
+        }
+
+        @keyframes rotate-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .animate-fade-up { animation: fadeInUp 0.8s ease forwards; }
+        .animate-fade-right { animation: fadeInRight 0.8s ease forwards; }
+        .animate-fade-left { animation: fadeInLeft 0.8s ease forwards; }
+        .animate-scale { animation: scaleIn 0.6s ease forwards; }
+        .animate-slide-down { animation: slideDown 0.5s ease forwards; }
+
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+        .delay-500 { animation-delay: 0.5s; }
+        .delay-600 { animation-delay: 0.6s; }
+        .delay-700 { animation-delay: 0.7s; }
+        .delay-800 { animation-delay: 0.8s; }
+
+        .opacity-0-init { opacity: 0; }
+
+        /* Geometric Shapes */
+        .geo-shape {
+            position: absolute;
+            opacity: 0.06;
+            animation: rotate-slow 30s linear infinite;
+        }
+
+        /* Service Card */
+        .service-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #f59e0b, #3b82f6);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.4s ease;
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+        }
+
+        .service-icon {
+            transition: all 0.4s ease;
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.1) rotate(-5deg);
+        }
+
+        /* Portfolio Card */
+        .portfolio-card {
+            transition: all 0.5s ease;
+            overflow: hidden;
+        }
+
+        .portfolio-card:hover {
+            transform: scale(1.02);
+        }
+
+        .portfolio-overlay {
+            transition: all 0.4s ease;
+            opacity: 0;
+        }
+
+        .portfolio-card:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        /* Counter */
+        .counter-box {
+            position: relative;
+        }
+
+        .counter-box::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #f59e0b, #3b82f6);
+            border-radius: 2px;
+        }
+
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, #f59e0b, #fbbf24, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .gradient-text-blue {
+            background: linear-gradient(135deg, #3b82f6, #60a5fa, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Navbar */
+        .navbar {
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(#f59e0b, #3b82f6); border-radius: 4px; }
+
+        /* Particles */
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        /* CTA Button */
+        .cta-btn {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .cta-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: right 0.5s ease;
+        }
+
+        .cta-btn:hover::before {
+            right: 100%;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(245,158,11,0.4);
+        }
+
+        /* Section Divider */
+        .section-divider {
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #f59e0b, #3b82f6);
+            border-radius: 2px;
+            margin: 0 auto;
+        }
+
+        /* Testimonial Card */
+        .testimonial-card {
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            transition: all 0.3s ease;
+            max-height: 0;
+            overflow: hidden;
+        }
+
+        .mobile-menu.open {
+            max-height: 500px;
+        }
+
+        /* Stats Section */
+        .stats-bg {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 50%, #1a1a2e 100%);
+            position: relative;
+        }
+
+        .stats-bg::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(245,158,11,0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(59,130,246,0.08) 0%, transparent 50%);
+        }
+
+        /* Client Logo */
+        .client-logo {
+            transition: all 0.3s ease;
+            filter: grayscale(100%) brightness(0.7);
+        }
+
+        .client-logo:hover {
+            filter: grayscale(0%) brightness(1);
+            transform: scale(1.1);
+        }
+
+        /* Form Input */
+        .form-input {
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            border-color: #f59e0b;
+            box-shadow: 0 0 0 3px rgba(245,158,11,0.1);
+        }
+
+        /* Floating Badge */
+        .floating-badge {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Pattern Background */
+        .pattern-bg {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23f59e0b' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+<body class="bg-primary text-white overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav class="navbar fixed top-0 left-0 right-0 z-50 py-4" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500 to-blue-500 flex items-center justify-center text-2xl font-bold shadow-lg">
+                        ر
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold gradient-text">رؤية</h1>
+                        <p class="text-[10px] text-gray-400 -mt-1">للدعاية والإعلان</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#home" class="text-white hover:text-amber-400 transition-colors text-sm font-medium">الرئيسية</a>
+                    <a href="#services" class="text-gray-300 hover:text-amber-400 transition-colors text-sm font-medium">خدماتنا</a>
+                    <a href="#portfolio" class="text-gray-300 hover:text-amber-400 transition-colors text-sm font-medium">أعمالنا</a>
+                    <a href="#about" class="text-gray-300 hover:text-amber-400 transition-colors text-sm font-medium">من نحن</a>
+                    <a href="#testimonials" class="text-gray-300 hover:text-amber-400 transition-colors text-sm font-medium">آراء العملاء</a>
+                    <a href="#contact" class="cta-btn bg-gradient-to-l from-amber-500 to-amber-600 text-primary px-6 py-2.5 rounded-xl font-bold text-sm">
+                        تواصل معنا
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden text-white text-2xl" id="menuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div class="mobile-menu md:hidden" id="mobileMenu">
+                <div class="flex flex-col gap-4 pt-6 pb-4">
+                    <a href="#home" class="text-white hover:text-amber-400 transition-colors font-medium">الرئيسية</a>
+                    <a href="#services" class="text-gray-300 hover:text-amber-400 transition-colors font-medium">خدماتنا</a>
+                    <a href="#portfolio" class="text-gray-300 hover:text-amber-400 transition-colors font-medium">أعمالنا</a>
+                    <a href="#about" class="text-gray-300 hover:text-amber-400 transition-colors font-medium">من نحن</a>
+                    <a href="#testimonials" class="text-gray-300 hover:text-amber-400 transition-colors font-medium">آراء العملاء</a>
+                    <a href="#contact" class="cta-btn bg-gradient-to-l from-amber-500 to-amber-600 text-primary px-6 py-3 rounded-xl font-bold text-center">
+                        تواصل معنا
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg min-h-screen flex items-center relative">
+        <!-- Geometric Decorations -->
+        <svg class="geo-shape top-20 left-10 w-32 h-32" viewBox="0 0 100 100">
+            <polygon points="50,5 95,27.5 95,72.5 50,95 5,72.5 5,27.5" fill="none" stroke="#f59e0b" stroke-width="1"/>
+        </svg>
+        <svg class="geo-shape bottom-20 right-20 w-24 h-24" style="animation-direction: reverse;" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="45" fill="none" stroke="#3b82f6" stroke-width="1"/>
+        </svg>
+        <svg class="geo-shape top-1/3 right-10 w-20 h-20" viewBox="0 0 100 100">
+            <rect x="10" y="10" width="80" height="80" fill="none" stroke="#f59e0b" stroke-width="1" transform="rotate(45 50 50)"/>
+        </svg>
+
+        <!-- Particles -->
+        <div class="particle w-2 h-2 bg-amber-500/30 top-1/4 right-1/4" style="animation: float 6s ease-in-out infinite;"></div>
+        <div class="particle w-3 h-3 bg-blue-500/20 top-1/3 right-2/3" style="animation: float 8s ease-in-out infinite 1s;"></div>
+        <div class="particle w-1.5 h-1.5 bg-amber-500/20 bottom-1/3 left-1/3" style="animation: float 7s ease-in-out infinite 2s;"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Text Content -->
+                <div class="text-center lg:text-right">
+                    <div class="opacity-0-init animate-fade-up">
+                        <span class="inline-block bg-amber-500/10 text-amber-400 px-4 py-2 rounded-full text-sm font-medium mb-6 border border-amber-500/20">
+                            <i class="fas fa-star ml-2"></i>
+                            أكثر من 10 سنوات من الإبداع
+                        </span>
+                    </div>
+                    
+                    <h1 class="opacity-0-init animate-fade-up delay-200 text-4xl sm:text-5xl lg:text-6xl font-black leading-tight mb-6">
+                        نحوّل <span class="gradient-text">أفكارك</span><br>
+                        إلى <span class="gradient-text-blue">واقع</span> مُلهم
+                    </h1>
+                    
+                    <p class="opacity-0-init animate-fade-up delay-400 text-gray-400 text-lg sm:text-xl leading-relaxed mb-8 max-w-xl mx-auto lg:mx-0 lg:mr-0">
+                        نحن شركة رؤية للدعاية والإعلان، نصنع حلولاً إبداعية متكاملة تعزز هوية علامتك التجارية وتوصل رسالتك بتميز واحترافية.
+                    </p>
+
+                    <div class="opacity-0-init animate-fade-up delay-600 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#contact" class="cta-btn bg-gradient-to-l from-amber-500 to-amber-600 text-primary px-8 py-4 rounded-2xl font-bold text-lg flex items-center justify-center gap-2">
+                            <span>ابدأ مشروعك</span>
+                            <i class="fas fa-arrow-left"></i>
+                        </a>
+                        <a href="#portfolio" class="border-2 border-gray-600 hover:border-amber-500 text-white px-8 py-4 rounded-2xl font-bold text-lg flex items-center justify-center gap-2 transition-all">
+                            <i class="fas fa-play-circle"></i>
+                            <span>شاهد أعمالنا</span>
+                        </a>
+                    </div>
+
+                    <!-- Quick Stats -->
+                    <div class="opacity-0-init animate-fade-up delay-800 flex gap-8 mt-12 justify-center lg:justify-start">
+                        <div class="text-center">
+                            <div class="text-3xl font-black gradient-text counter" data-target="500">0</div>
+                            <div class="text-gray-500 text-sm">مشروع منجز</div>
+                        </div>
+                        <div class="w-px bg-gray-700"></div>
+                        <div class="text-center">
+                            <div class="text-3xl font-black gradient-text counter" data-target="200">0</div>
+                            <div class="text-gray-500 text-sm">عميل سعيد</div>
+                        </div>
+                        <div class="w-px bg-gray-700"></div>
+                        <div class="text-center">
+                            <div class="text-3xl font-black gradient-text counter" data-target="10">0</div>
+                            <div class="text-gray-500 text-sm">سنوات خبرة</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Visual -->
+                <div class="hidden lg:flex justify-center items-center relative">
+                    <div class="relative w-96 h-96">
+                        <!-- Main Circle -->
+                        <div class="absolute inset-0 rounded-full bg-gradient-to-br from-amber-500/20 to-blue-500/20 backdrop-blur-sm border border-white/10 flex items-center justify-center">
+                            <div class="w-72 h-72 rounded-full bg-gradient-to-br from-amber-500/10 to-blue-500/10 border border-white/5 flex items-center justify-center">
+                                <div class="text-center">
+                                    <div class="text-8xl font-black gradient-text mb-2">رؤية</div>
+                                    <div class="text-gray-400 text-sm">VISION</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Orbiting Elements -->
+                        <div class="absolute -top-4 right-1/4 floating-badge bg-gradient-to-br from-amber-500 to-amber-600 text-primary w-16 h-16 rounded-2xl flex items-center justify-center shadow-lg shadow-amber-500/30">
+                            <i class="fas fa-palette text-2xl"></i>
+                        </div>
+                        <div class="absolute top-1/4 -left-4 floating-badge bg-gradient-to-br from-blue-500 to-blue-600 text-white w-16 h-16 rounded-2xl flex items-center justify-center shadow-lg shadow-blue-500/30" style="animation-delay: 1s;">
+                            <i class="fas fa-bullhorn text-2xl"></i>
+                        </div>
+                        <div class="absolute bottom-1/4 -right-4 floating-badge bg-gradient-to-br from-purple-500 to-purple-600 text-white w-16 h-16 rounded-2xl flex items-center justify-center shadow-lg shadow-purple-500/30" style="animation-delay: 2s;">
+                            <i class="fas fa-print text-2xl"></i>
+                        </div>
+                        <div class="absolute -bottom-4 left-1/4 floating-badge bg-gradient-to-br from-green-500 to-green-600 text-white w-16 h-16 rounded-2xl flex items-center justify-center shadow-lg shadow-green-500/30" style="animation-delay: 1.5s;">
+                            <i class="fas fa-mobile-alt text-2xl"></i>
+                        </div>
+
+                        <!-- Rotating Ring -->
+                        <svg class="absolute inset-0 w-full h-full" style="animation: rotate-slow 20s linear infinite;">
+                            <circle cx="192" cy="192" r="180" fill="none" stroke="url(#grad1)" stroke-width="1" stroke-dasharray="10 10"/>
+                            <defs>
+                                <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#f59e0b;stop-opacity:0.5" />
+                                    <stop offset="100%" style="stop-color:#3b82f6;stop-opacity:0.5" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#services" class="text-gray-500 hover:text-amber-400 transition-colors">
+                <i class="fas fa-chevron-down text-2xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 pattern-bg relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center mb-16 reveal">
+                <span class="inline-block bg-amber-500/10 text-amber-400 px-4 py-2 rounded-full text-sm font-medium mb-4">
+                    <i class="fas fa-cogs ml-2"></i>
+                    ما نقدمه
+                </span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black mb-4">
+                    خدماتنا <span class="gradient-text">الإبداعية</span>
+                </h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+                    نقدم مجموعة شاملة من خدمات الدعاية والإعلان لتلبية جميع احتياجاتك التسويقية
+                </p>
+                <div class="section-divider mt-6"></div>
+            </div>
+
+            <!-- Services Grid -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="service-card reveal bg-gray-900/50 backdrop-blur-sm border border-gray-800 rounded-3xl p-8 group">
+                    <div class="service-icon w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-500/20 to-amber-600/20 flex items-center justify-center mb-6">
+                        <i class="fas fa-paint-brush text-2xl text-amber-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 group-hover:text-amber-400 transition-colors">تصميم الهوية البصرية</h3>
+                    <p class="text-gray-400 leading-relaxed mb-4">نصمم هويات بصرية فريدة تعكس شخصية علامتك التجارية وتميزك عن المنافسين.</p>
+                    <ul class="space-y-2">
+                        <li class="text-gray-500 text-sm flex items-center gap-2">
+                            <i class="fas fa-check text-amber-500 text-xs"></i>
+                            تصميم الشعارات
+                        </li>
+                        <li class="text-gray-500 text-sm flex items-center gap-2">
+                            <i class="fas fa-check text-amber-500 text-xs"></i>
+                            دليل الهوية البصرية
+                        </li>
+                        <li class="text-gray-500 text-sm flex items-center gap-2">
+                            <i class="fas fa-check text-amber-500 text-xs"></i>
+                            القرطاسية والمطبوعات
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card reveal delay-100 bg-gray-900/50 backdrop-blur-sm border border-gray-800 rounded-3xl p-8 group">
+                    <div class="service-icon w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500/20 to-blue-600/20 flex items-center justify-center mb-6">
+                        <i class="fas fa-bullhorn text-2xl text-blue-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 group-hover:text-blue-400 transition-colors">التسويق الرقمي</h3>
+                    <p class="text-gray-400 leading-relaxed mb-4">استراتيجيات تسويق رقمي متكاملة لزيادة وصولك وتحقيق أهدافك التجارية.</p>
+                    <ul class="space-y-2">
+                        <li class="text-gray-500 text-sm flex items-center gap-2">
+                            <i class="fas fa-check text-blue-500 text-xs"></i>
+                            إدارة وسائل التواصل
+                        </li>
+                        <li class="text-gray-500 text-sm flex items-center gap-2">
+                            <i class="fas fa-check text-blue-500 text-xs"></i>
+                            الحملات الإعلانية
+                        </li>
+                        <li class="text-gray-500 text-sm flex items-center gap-2">
+                            <i class="fas fa-check text-blue-500 text-xs"></i>
+                            تحليل البيانات
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card reveal delay-200 bg-gray-900/50 backdrop-blur-sm border border-gray-800 rounded-3xl p-8 group">
+                    <div class="service-icon w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-500/20 to-purple-600/20 flex items-center justify-center mb-6">
+                        <i class="fas fa-print text-2xl text-purple-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 group-hover:text-purple-400 transition-colors">الطباعة والإنتاج</h3>
+                    <p class="text-gray-400 leading-relaxed mb-4">خدمات طباعة عالية الجودة لجميع أنواع المطبوعات التجارية والإعلانية.</p>
+                    <ul class="space-y-2">
+                        <li class="text-gray-500 text-sm flex items-center gap-2">
+                            <i class="fas fa-check text-purple-500 text-xs"></i>
+                            بروشورات وكتالوجات
+                        </li>
+                        <li class="text-gray-500 text-sm flex items-center gap-2">
+                            <i class="fas fa-check text-purple-500 text-xs"></i>
+                            بانرات ولافتات
+                        </li>
+                        <li class="text-gray-500 text-sm flex items-center gap-2">
+                            <i class="fas fa-check text-purple-500 text-xs"></i>
+                            تغليف وتعبئة
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="service-card reveal delay-300 bg-gray-900/50 backdrop-blur-sm border border-gray-800 rounded-3xl p-8 group">
+                    <div class="service-icon w-16 h-16 rounded-2xl bg-gradient-to-br from-green-500/20 to-green-600/20 flex items-center justify-center mb-6">
+                        <i class="fas fa-video text-2xl text-green-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 group-hover:text-green-400 transition-colors">إنتاج الفيديو</h3>
+                    <p class="text-gray-400 leading-relaxed mb-4">إنتاج فيديوهات إعلانية وموشن جرافيك احترافية تروي قصة علامتك التجارية.</p>
+                    <ul class="space-y-2">
+                        <li class="text-gray-500 text-sm flex items-center gap-2">
+                            <i class="fas fa-check text-green-500 text-xs"></i>
+                            إعلانات تجارية
+                        </li>
+                        <li class="text-gray-500 text-sm flex items-center gap-2">
+                            <i class="fas fa-check text-green-500 text-xs"></i>
+                            موشن جرافيك
+                        </li>
+                        <li class="text-gray-500 text-sm flex items-center gap-2">
+                            <i class="fas fa-check text-green-500 text-xs"></i>
+                            تصوير احترافي
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="service-card reveal delay-400 bg-gray-900/50 backdrop-blur-sm border border-gray-800 rounded-3xl p-8 group">
+                    <div class="service-icon w-16 h-16 rounded-2xl bg-gradient-to-br from-red-500/20 to-red-600/20 flex items-center justify-center mb-6">
+                        <i class="fas fa-sign text-2xl text-red-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 group-hover:text-red-400 transition-colors">اللوحات الإعلانية</h3>
+                    <p class="text-gray-400 leading-relaxed mb-4">تصميم وتنفيذ لوحات إعلانية خارجية وداخلية بأحدث التقنيات والخامات.</p>
+                    <ul class="space-y-2">
+                        <li class="text-gray-500 text-sm flex items-center gap-2">
+                            <i class="fas fa-check text-red-500 text-xs"></i>
+                            لوحات LED
+                        </li>
+                        <li class="text-gray-500 text-sm flex items-center gap-2">
+                            <i class="fas fa-check text-red-500 text-xs"></i>
+                            لافتات مضيئة
+                        </li>
+                        <li class="text-gray-500 text-sm flex items-center gap-2">
+                            <i class="fas fa-check text-red-500 text-xs"></i>
+                            واجهات محلات
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="service-card reveal delay-500 bg-gray-900/50 backdrop-blur-sm border border-gray-800 rounded-3xl p-8 group">
+                    <div class="service-icon w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-cyan-600/20 flex items-center justify-center mb-6">
+                        <i class="fas fa-globe text-2xl text-cyan-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 group-hover:text-cyan-400 transition-colors">تصميم المواقع</h3>
+                    <p class="text-gray-400 leading-relaxed mb-4">تصميم وتطوير مواقع إلكترونية عصرية ومتجاوبة تعزز حضورك الرقمي.</p>
+                    <ul class="space-y-2">
+                        <li class="text-gray-500 text-sm flex items-center gap-2">
+                            <i class="fas fa-check text-cyan-500 text-xs"></i>
+                            مواقع تعريفية
+                        </li>
+                        <li class="text-gray-500 text-sm flex items-center gap-2">
+                            <i class="fas fa-check text-cyan-500 text-xs"></i>
+                            متاجر إلكترونية
+                        </li>
+                        <li class="text-gray-500 text-sm flex items-center gap-2">
+                            <i class="fas fa-check text-cyan-500 text-xs"></i>
+                            تطبيقات الجوال
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-bg py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="counter-box text-center pb-6 reveal">
+                    <div class="text-5xl font-black gradient-text mb-2 counter" data-target="500">0</div>
+                    <div class="text-gray-400 font-medium">مشروع مكتمل</div>
+                </div>
+                <div class="counter-box text-center pb-6 reveal delay-100">
+                    <div class="text-5xl font-black gradient-text-blue mb-2 counter" data-target="200">0</div>
+                    <div class="text-gray-400 font-medium">عميل راضٍ</div>
+                </div>
+                <div class="counter-box text-center pb-6 reveal delay-200">
+                    <div class="text-5xl font-black gradient-text mb-2 counter" data-target="15">0</div>
+                    <div class="text-gray-400 font-medium">جائزة تصميم</div>
+                </div>
+                <div class="counter-box text-center pb-6 reveal delay-300">
+                    <div class="text-5xl font-black gradient-text-blue mb-2 counter" data-target="25">0</div>
+                    <div class="text-gray-400 font-medium">فريق محترف</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-24 bg-primary relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center mb-16 reveal">
+                <span class="inline-block bg-blue-500/10 text-blue-400 px-4 py-2 rounded-full text-sm font-medium mb-4">
+                    <i class="fas fa-images ml-2"></i>
+                    معرض الأعمال
+                </span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black mb-4">
+                    أعمالنا <span class="gradient-text-blue">المميزة</span>
+                </h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+                    نماذج من أحدث مشاريعنا التي نفخر بها ونسعد بمشاركة نتائجها معكم
+                </p>
+                <div class="section-divider mt-6"></div>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12 reveal">
+                <button class="filter-btn active bg-gradient-to-l from-amber-500 to-amber-600 text-primary px-6 py-2.5 rounded-xl font-bold text-sm transition-all" data-filter="all">الكل</button>
+                <button class="filter-btn bg-gray-800 text-gray-300 hover:bg-gray-700 px-6 py-2.5 rounded-xl font-medium text-sm transition-all" data-filter="branding">هوية بصرية</button>
+                <button class="filter-btn bg-gray-800 text-gray-300 hover:bg-gray-700 px-6 py-2.5 rounded-xl font-medium text-sm transition-all" data-filter="digital">تسويق رقمي</button>
+                <button class="filter-btn bg-gray-800 text-gray-300 hover:bg-gray-700 px-6 py-2.5 rounded-xl font-medium text-sm transition-all" data-filter="print">مطبوعات</button>
+                <button class="filter-btn bg-gray-800 text-gray-300 hover:bg-gray-700 px-6 py-2.5 rounded-xl font-medium text-sm transition-all" data-filter="signage">لوحات</button>
+            </div>
+
+            <!-- Portfolio Grid -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="portfolioGrid">
+                <!-- Portfolio Item 1 -->
+                <div class="portfolio-card reveal rounded-3xl overflow-hidden relative group" data-category="branding">
+                    <div class="aspect-[4/3] bg-gradient-to-br from-amber-600 via-amber-500 to-orange-600 flex items-center justify-center relative">
+                        <div class="absolute inset-0 bg-black/20"></div>
+                        <div class="relative text-center z-10">
+                            <i class="fas fa-gem text-6xl text-white/80 mb-4"></i>
+                            <div class="text-white font-bold text-lg">هوية بصرية فاخرة</div>
+                        </div>
+                        <div class="portfolio-overlay absolute inset-0 bg-gradient-to-t from-primary/95 via-primary/50 to-transparent flex items-end p-6">
+                            <div>
+                                <span class="text-amber-400 text-sm font-medium">هوية بصرية</span>
+                                <h4 class="text-white text-xl font-bold mt-1">مشروع luxury Brand</h4>
+                                <p class="text-gray-300 text-sm mt-2">تصميم هوية بصرية كاملة لعلامة تجارية فاخرة</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio Item 2 -->
+                <div class="portfolio-card reveal delay-100 rounded-3xl overflow-hidden relative group" data-category="digital">
+                    <div class="aspect-[4/3] bg-gradient-to-br from-blue-600 via-blue-500 to-indigo-600 flex items-center justify-center relative">
+                        <div class="absolute inset-0 bg-black/20"></div>
+                        <div class="relative text-center z-10">
+                            <i class="fas fa-chart-line text-6xl text-white/80 mb-4"></i>
+                            <div class="text-white font-bold text-lg">حملة تسويق رقمي</div>
+                        </div>
+                        <div class="portfolio-overlay absolute inset-0 bg-gradient-to-t from-primary/95 via-primary/50 to-transparent flex items-end p-6">
+                            <div>
+                                <span class="text-blue-400 text-sm font-medium">تسويق رقمي</span>
+                                <h4 class="text-white text-xl font-bold mt-1">حملة سوشيال ميديا</h4>
+                                <p class="text-gray-300 text-sm mt-2">إدارة حملة إعلانية حققت +300% تفاعل</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio Item 3 -->
+                <div class="portfolio-card reveal delay-200 rounded-3xl overflow-hidden relative group" data-category="print">
+                    <div class="aspect-[4/3] bg-gradient-to-br from-purple-600 via-purple-500 to-pink-600 flex items-center justify-center relative">
+                        <div class="absolute inset-0 bg-black/20"></div>
+                        <div class="relative text-center z-10">
+                            <i class="fas fa-book-open text-6xl text-white/80 mb-4"></i>
+                            <div class="text-white font-bold text-lg">كتالوج منتجات</div>
+                        </div>
+                        <div class="portfolio-overlay absolute inset-0 bg-gradient-to-t from-primary/95 via-primary/50 to-transparent flex items-end p-6">
+                            <div>
+                                <span class="text-purple-400 text-sm font-medium">مطبوعات</span>
+                                <h4 class="text-white text-xl font-bold mt-1">كتالوج سنوي</h4>
+                                <p class="text-gray-300 text-sm mt-2">تصميم وطباعة كتالوج منتجات 120 صفحة</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio Item 4 -->
+                <div class="portfolio-card reveal delay-300 rounded-3xl overflow-hidden relative group" data-category="signage">
+                    <div class="aspect-[4/3] bg-gradient-to-br from-green-600 via-emerald-500 to-teal-600 flex items-center justify-center relative">
+                        <div class="absolute inset-0 bg-black/20"></div>
+                        <div class="relative text-center z-10">
+                            <i class="fas fa-store text-6xl text-white/80 mb-4"></i>
+                            <div class="text-white font-bold text-lg">واجهة محل تجاري</div>
+                        </div>
+                        <div class="portfolio-overlay absolute inset-0 bg-gradient-to-t from-primary/95 via-primary/50 to-transparent flex items-end p-6">
+                            <div>
+                                <span class="text-green-400 text-sm font-medium">لوحات إعلانية</span>
+                                <h4 class="text-white text-xl font-bold mt-1">واجهة مطعم فاخر</h4>
+                                <p class="text-gray-300 text-sm mt-2">تصميم وتنفيذ واجهة LED متكاملة</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio Item 5 -->
+                <div class="portfolio-card reveal delay-400 rounded-3xl overflow-hidden relative group" data-category="branding">
+                    <div class="aspect-[4/3] bg-gradient-to-br from-red-600 via-rose-500 to-pink-600 flex items-center justify-center relative">
+                        <div class="absolute inset-0 bg-black/20"></div>
+                        <div class="relative text-center z-10">
+                            <i class="fas fa-coffee text-6xl text-white/80 mb-4"></i>
+                            <div class="text-white font-bold text-lg">هوية مقهى</div>
+                        </div>
+                        <div class="portfolio-overlay absolute inset-0 bg-gradient-to-t from-primary/95 via-primary/50 to-transparent flex items-end p-6">
+                            <div>
+                                <span class="text-red-400 text-sm font-medium">هوية بصرية</span>
+                                <h4 class="text-white text-xl font-bold mt-1">علامة مقاهي</h4>
+                                <p class="text-gray-300 text-sm mt-2">هوية بصرية كاملة لسلسلة مقاهي</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio Item 6 -->
+                <div class="portfolio-card reveal delay-500 rounded-3xl overflow-hidden relative group" data-category="digital">
+                    <div class="aspect-[4/3] bg-gradient-to-br from-cyan-600 via-sky-500 to-blue-600 flex items-center justify-center relative">
+                        <div class="absolute inset-0 bg-black/20"></div>
+                        <div class="relative text-center z-10">
+                            <i class="fas fa-laptop-code text-6xl text-white/80 mb-4"></i>
+                            <div class="text-white font-bold text-lg">موقع إلكتروني</div>
+                        </div>
+                        <div class="portfolio-overlay absolute inset-0 bg-gradient-to-t from-primary/95 via-primary/50 to-transparent flex items-end p-6">
+                            <div>
+                                <span class="text-cyan-400 text-sm font-medium">تسويق رقمي</span>
+                                <h4 class="text-white text-xl font-bold mt-1">متجر إلكتروني</h4>
+                                <p class="text-gray-300 text-sm mt-2">تصميم وتطوير متجر إلكتروني متكامل</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 pattern-bg relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <!-- About Visual -->
+                <div class="reveal relative">
+                    <div class="relative">
+                        <div class="aspect-square rounded-3xl bg-gradient-to-br from-gray-800 to-gray-900 border border-gray-700 overflow-hidden relative">
+                            <div class="absolute inset-0 bg-gradient-to-br from-amber-500/10 to-blue-500/10"></div>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="text-center">
+                                    <div class="w-32 h-32 mx-auto rounded-full bg-gradient-to-br from-amber-500 to-blue-500 flex items-center justify-center mb-6">
+                                        <i class="fas fa-eye text-5xl text-white"></i>
+                                    </div>
+                                    <h3 class="text-3xl font-black gradient-text mb-2">رؤية</h3>
+                                    <p class="text-gray-400">نرى ما لا يراه الآخرون</p>
+                                </div>
+                            </div>
+                            <!-- Decorative Elements -->
+                            <div class="absolute top-6 right-6 w-20 h-20 border-2 border-amber-500/20 rounded-2xl"></div>
+                            <div class="absolute bottom-6 left-6 w-16 h-16 border-2 border-blue-500/20 rounded-full"></div>
+                        </div>
+
+                        <!-- Floating Card -->
+                        <div class="absolute -bottom-6 -left-6 bg-gray-900 border border-gray-700 rounded-2xl p-5 shadow-2xl">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500 to-amber-600 flex items-center justify-center">
+                                    <i class="fas fa-award text-xl text-primary"></i>
+                                </div>
+                                <div>
+                                    <div class="text-2xl font-black text-white">+10</div>
+                                    <div class="text-gray-400 text-sm">سنوات من التميز</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- About Content -->
+                <div class="reveal">
+                    <span class="inline-block bg-amber-500/10 text-amber-400 px-4 py-2 rounded-full text-sm font-medium mb-4">
+                        <i class="fas fa-info-circle ml-2"></i>
+                        من نحن
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-black mb-6 leading-tight">
+                        شريكك الإبداعي<br>
+                        نحو <span class="gradient-text">النجاح</span> والتميز
+                    </h2>
+                    <p class="text-gray-400 text-lg leading-relaxed mb-6">
+                        شركة رؤية للدعاية والإعلان هي شركة رائدة في مجال التصميم والإعلان، نعمل منذ أكثر من عشر سنوات على تقديم حلول إبداعية مبتكرة لعملائنا في مختلف القطاعات.
+                    </p>
+                    <p class="text-gray-400 text-lg leading-relaxed mb-8">
+                        فريقنا المتخصص من المصممين والمبدعين يعمل بشغف لتحويل أفكاركم إلى واقع بصري مبهر يحقق أهدافكم التسويقية ويتجاوز توقعاتكم.
+                    </p>
+
+                    <!-- Features -->
+                    <div class="grid sm:grid-cols-2 gap-4 mb-8">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-check text-amber-400"></i>
+                            </div>
+                            <span class="text-gray-300">فريق إبداعي محترف</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-check text-blue-400"></i>
+                            </div>
+                            <span class="text-gray-300">جودة عالية في التنفيذ</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-green-500/10 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-check text-green-400"></i>
+                            </div>
+                            <span class="text-gray-300">التزام بالمواعيد</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-purple-500/10 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-check text-purple-400"></i>
+                            </div>
+                            <span class="text-gray-300">أسعار تنافسية</span>
+                        </div>
+                    </div>
+
+                    <a href="#contact" class="cta-btn inline-flex items-center gap-2 bg-gradient-to-l from-amber-500 to-amber-600 text-primary px-8 py-4 rounded-2xl font-bold text-lg">
+                        <span>تعرف علينا أكثر</span>
+                        <i class="fas fa-arrow-left"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="py-24 bg-primary relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="inline-block bg-green-500/10 text-green-400 px-4 py-2 rounded-full text-sm font-medium mb-4">
+                    <i class="fas fa-route ml-2"></i>
+                    كيف نعمل
+                </span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black mb-4">
+                    مراحل <span class="gradient-text">العمل</span>
+                </h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+                    نتبع منهجية عمل واضحة ومنظمة لضمان تحقيق أفضل النتائج
+                </p>
+                <div class="section-divider mt-6"></div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Step 1 -->
+                <div class="reveal text-center relative">
+                    <div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-amber-500 to-amber-600 flex items-center justify-center mb-6 shadow-lg shadow-amber-500/20">
+                        <i class="fas fa-comments text-3xl text-primary"></i>
+                    </div>
+                    <div class="absolute top-10 left-0 w-full h-0.5 bg-gradient-to-l from-amber-500/30 to-transparent hidden lg:block"></div>
+                    <span class="text-amber-400 font-bold text-sm mb-2 block">الخطوة ١</span>
+                    <h3 class="text-xl font-bold mb-2">الاستشارة</h3>
+                    <p class="text-gray-400 text-sm">نستمع لاحتياجاتك ونفهم رؤيتك وأهدافك بدقة</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="reveal delay-100 text-center relative">
+                    <div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center mb-6 shadow-lg shadow-blue-500/20">
+                        <i class="fas fa-pencil-ruler text-3xl text-white"></i>
+                    </div>
+                    <span class="text-blue-400 font-bold text-sm mb-2 block">الخطوة ٢</span>
+                    <h3 class="text-xl font-bold mb-2">التصميم</h3>
+                    <p class="text-gray-400 text-sm">نبتكر تصاميم إبداعية تعكس هويتك وتطلعاتك</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="reveal delay-200 text-center relative">
+                    <div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center mb-6 shadow-lg shadow-purple-500/20">
+                        <i class="fas fa-sync-alt text-3xl text-white"></i>
+                    </div>
+                    <span class="text-purple-400 font-bold text-sm mb-2 block">الخطوة ٣</span>
+                    <h3 class="text-xl font-bold mb-2">المراجعة</h3>
+                    <p class="text-gray-400 text-sm">نعرض التصاميم ونعدلها حسب ملاحظاتك</p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="reveal delay-300 text-center">
+                    <div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center mb-6 shadow-lg shadow-green-500/20">
+                        <i class="fas fa-rocket text-3xl text-white"></i>
+                    </div>
+                    <span class="text-green-400 font-bold text-sm mb-2 block">الخطوة ٤</span>
+                    <h3 class="text-xl font-bold mb-2">التسليم</h3>
+                    <p class="text-gray-400 text-sm">نسلمك المشروع بأعلى جودة وفي الوقت المحدد</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-24 pattern-bg relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="inline-block bg-purple-500/10 text-purple-400 px-4 py-2 rounded-full text-sm font-medium mb-4">
+                    <i class="fas fa-quote-right ml-2"></i>
+                    آراء العملاء
+                </span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black mb-4">
+                    ماذا يقول <span class="gradient-text">عملاؤنا</span>
+                </h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+                    نفخر بثقة عملائنا ورضاهم عن خدماتنا وجودة أعمالنا
+                </p>
+                <div class="section-divider mt-6"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card reveal bg-gray-900/50 backdrop-blur-sm border border-gray-800 rounded-3xl p-8 relative">
+                    <div class="absolute top-6 left-6 text-amber-500/20 text-6xl">
+                        <i class="fas fa-quote-right"></i>
+                    </div>
+                    <div class="flex items-center gap-1 mb-4">
+                        <i class="fas fa-star text-amber-400"></i>
+                        <i class="fas fa-star text-amber-400"></i>
+                        <i class="fas fa-star text-amber-400"></i>
+                        <i class="fas fa-star text-amber-400"></i>
+                        <i class="fas fa-star text-amber-400"></i>
+                    </div>
+                    <p class="text-gray-300 leading-relaxed mb-6 relative z-10">
+                        "تعاملنا مع شركة رؤية كان من أفضل القرارات. الفريق محترف جداً والتصاميم فاقت توقعاتنا. أنصح بالتعامل معهم بشدة."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-amber-500 to-amber-600 flex items-center justify-center font-bold text-primary">
+                            أ م
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white">أحمد محمد</h4>
+                            <p class="text-gray-500 text-sm">مدير شركة النور</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card reveal delay-100 bg-gray-900/50 backdrop-blur-sm border border-gray-800 rounded-3xl p-8 relative">
+                    <div class="absolute top-6 left-6 text-blue-500/20 text-6xl">
+                        <i class="fas fa-quote-right"></i>
+                    </div>
+                    <div class="flex items-center gap-1 mb-4">
+                        <i class="fas fa-star text-amber-400"></i>
+                        <i class="fas fa-star text-amber-400"></i>
+                        <i class="fas fa-star text-amber-400"></i>
+                        <i class="fas fa-star text-amber-400"></i>
+                        <i class="fas fa-star text-amber-400"></i>
+                    </div>
+                    <p class="text-gray-300 leading-relaxed mb-6 relative z-10">
+                        "خدمة ممتازة وإبداع لا حدود له. صمموا لنا هوية بصرية رائعة وساعدونا في بناء حضور قوي على السوشيال ميديا."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center font-bold text-white">
+                            س ع
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white">سارة العلي</h4>
+                            <p class="text-gray-500 text-sm">صاحبة متجر إلكتروني</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card reveal delay-200 bg-gray-900/50 backdrop-blur-sm border border-gray-800 rounded-3xl p-8 relative">
+                    <div class="absolute top-6 left-6 text-green-500/20 text-6xl">
+                        <i class="fas fa-quote-right"></i>
+                    </div>
+                    <div class="flex items-center gap-1 mb-4">
+                        <i class="fas fa-star text-amber-400"></i>
+                        <i class="fas fa-star text-amber-400"></i>
+                        <i class="fas fa-star text-amber-400"></i>
+                        <i class="fas fa-star text-amber-400"></i>
+                        <i class="fas fa-star text-amber-400"></i>
+                    </div>
+                    <p class="text-gray-300 leading-relaxed mb-6 relative z-10">
+                        "الالتزام بالمواعيد والجودة العالية هما ما يميز شركة رؤية. نفّذوا لنا لوحات إعلانية مذهلة لواجهات فروعنا."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center font-bold text-white">
+                            خ ر
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white">خالد الراشد</h4>
+                            <p class="text-gray-500 text-sm">مدير مجموعة الراشد</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clients Section -->
+    <section class="py-16 bg-primary border-y border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p class="text-center text-gray-500 mb-10 text-lg">شركاء النجاح الذين نفخر بالتحمل معهم</p>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-8 items-center">
+                <div class="client-logo flex items-center justify-center h-16 bg-gray-800/50 rounded-2xl border border-gray-700/50 hover:border-amber-500/30 transition-all cursor-pointer">
+                    <span class="text-gray-400 font-bold text-lg">شركة أ</span>
+                </div>
+                <div class="client-logo flex items-center justify-center h-16 bg-gray-800/50 rounded-2xl border border-gray-700/50 hover:border-amber-500/30 transition-all cursor-pointer">
+                    <span class="text-gray-400 font-bold text-lg">مجموعة ب</span>
+                </div>
+                <div class="client-logo flex items-center justify-center h-16 bg-gray-800/50 rounded-2xl border border-gray-700/50 hover:border-amber-500/30 transition-all cursor-pointer">
+                    <span class="text-gray-400 font-bold text-lg">مؤسسة ج</span>
+                </div>
+                <div class="client-logo flex items-center justify-center h-16 bg-gray-800/50 rounded-2xl border border-gray-700/50 hover:border-amber-500/30 transition-all cursor-pointer">
+                    <span class="text-gray-400 font-bold text-lg">شركة د</span>
+                </div>
+                <div class="client-logo flex items-center justify-center h-16 bg-gray-800/50 rounded-2xl border border-gray-700/50 hover:border-amber-500/30 transition-all cursor-pointer">
+                    <span class="text-gray-400 font-bold text-lg">مجموعة هـ</span>
+                </div>
+                <div class="client-logo flex items-center justify-center h-16 bg-gray-800/50 rounded-2xl border border-gray-700/50 hover:border-amber-500/30 transition-all cursor-pointer">
+                    <span class="text-gray-400 font-bold text-lg">مؤسسة و</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-amber-600 via-amber-500 to-orange-600"></div>
+        <div class="absolute inset-0 opacity-10">
+            <svg width="100%" height="100%">
+                <pattern id="cta-pattern" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+                    <circle cx="20" cy="20" r="2" fill="white"/>
+                </pattern>
+                <rect width="100%" height="100%" fill="url(#cta-pattern)"/>
+            </svg>
+        </div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-primary mb-6">
+                هل أنت جاهز لبدء مشروعك؟
+            </h2>
+            <p class="text-primary/80 text-xl mb-10 max-w-2xl mx-auto">
+                تواصل معنا اليوم ودعنا نحوّل رؤيتك إلى واقع إبداعي مبهر
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#contact" class="bg-primary text-white px-10 py-4 rounded-2xl font-bold text-lg hover:bg-gray-900 transition-all hover:-translate-y-1 shadow-xl">
+                    <i class="fas fa-paper-plane ml-2"></i>
+                    ابدأ الآن
+                </a>
+                <a href="tel:+966500000000" class="border-2 border-primary text-primary px-10 py-4 rounded-2xl font-bold text-lg hover:bg-primary/10 transition-all">
+                    <i class="fas fa-phone ml-2"></i>
+                    اتصل بنا
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-primary relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="inline-block bg-amber-500/10 text-amber-400 px-4 py-2 rounded-full text-sm font-medium mb-4">
+                    <i class="fas fa-envelope ml-2"></i>
+                    تواصل معنا
+                </span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black mb-4">
+                    نحن هنا <span class="gradient-text">لمساعدتك</span>
+                </h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+                    لا تتردد في التواصل معنا لأي استفسار أو طلب عرض سعر
+                </p>
+                <div class="section-divider mt-6"></div>
+            </div>
+
+            <div class="grid lg:grid-cols-5 gap-12">
+                <!-- Contact Info -->
+                <div class="lg:col-span-2 reveal">
+                    <div class="space-y-6">
+                        <!-- Phone -->
+                        <div class="flex items-start gap-4 group">
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-500/20 to-amber-600/20 flex items-center justify-center flex-shrink-0 group-hover:from-amber-500 group-hover:to-amber-600 transition-all">
+                                <i class="fas fa-phone text-xl text-amber-400 group-hover:text-primary transition-colors"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white mb-1">اتصل بنا</h4>
+                                <p class="text-gray-400" dir="ltr">+966 50 000 0000</p>
+                                <p class="text-gray-400" dir="ltr">+966 11 000 0000</p>
+                            </div>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="flex items-start gap-4 group">
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500/20 to-blue-600/20 flex items-center justify-center flex-shrink-0 group-hover:from-blue-500 group-hover:to-blue-600 transition-all">
+                                <i class="fas fa-envelope text-xl text-blue-400 group-hover:text-white transition-colors"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white mb-1">البريد الإلكتروني</h4>
+                                <p class="text-gray-400">info@ruya-ads.com</p>
+                                <p class="text-gray-400">sales@ruya-ads.com</p>
+                            </div>
+                        </div>
+
+                        <!-- Location -->
+                        <div class="flex items-start gap-4 group">
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-green-500/20 to-green-600/20 flex items-center justify-center flex-shrink-0 group-hover:from-green-500 group-hover:to-green-600 transition-all">
+                                <i class="fas fa-map-marker-alt text-xl text-green-400 group-hover:text-white transition-colors"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white mb-1">العنوان</h4>
+                                <p class="text-gray-400">المملكة العربية السعودية</p>
+                                <p class="
